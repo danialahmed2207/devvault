@@ -1,10 +1,37 @@
 """
 Pydantic-Schemas für DevVault.
 """
-from pydantic import BaseModel
+from pydantic import BaseModel, EmailStr
 from datetime import datetime
 from typing import Optional, List
 
+
+# ─── User ───
+
+class UserBase(BaseModel):
+    username: str
+    email: EmailStr
+
+
+class UserCreate(UserBase):
+    password: str
+
+
+class UserResponse(UserBase):
+    id: int
+    is_active: bool
+    created_at: datetime
+
+    class Config:
+        from_attributes = True
+
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+
+
+# ─── Snippet ───
 
 class SnippetBase(BaseModel):
     title: str
@@ -30,6 +57,7 @@ class SnippetUpdate(BaseModel):
 
 class SnippetResponse(SnippetBase):
     id: int
+    owner_id: int
     created_at: datetime
     updated_at: Optional[datetime] = None
 
