@@ -3,8 +3,8 @@ DevVault API — Code-Snippet & Dokumentations-Manager.
 """
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.config import settings
 from app.database import engine, Base
+from app.routers import snippets
 
 # Tabellen automatisch erstellen (für Dev; in Prod Alembic verwenden)
 Base.metadata.create_all(bind=engine)
@@ -19,11 +19,13 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=["http://localhost:5174"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(snippets.router)
 
 
 @app.get("/")

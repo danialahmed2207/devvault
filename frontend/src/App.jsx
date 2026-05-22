@@ -1,9 +1,28 @@
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
+import Home from './pages/Home'
+import ViewSnippet from './pages/ViewSnippet'
+import CreateSnippet from './pages/CreateSnippet'
+import EditSnippet from './pages/EditSnippet'
+import './App.css'
+
 function App() {
   return (
-    <div style={{ fontFamily: 'system-ui', padding: '2rem', maxWidth: '720px', margin: '0 auto' }}>
-      <h1>🛡️ DevVault</h1>
-      <p>Code-Snippet & Dokumentations-Manager — Grundgerüst bereit.</p>
-    </div>
+    <BrowserRouter>
+      <nav className="navbar">
+        <div className="nav-container">
+          <Link to="/" className="logo">🛡️ DevVault</Link>
+          <Link to="/new" className="btn-primary">+ Neues Snippet</Link>
+        </div>
+      </nav>
+      <main className="main">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/snippet/:id" element={<ViewSnippet />} />
+          <Route path="/new" element={<CreateSnippet />} />
+          <Route path="/snippet/:id/edit" element={<EditSnippet />} />
+        </Routes>
+      </main>
+    </BrowserRouter>
   )
 }
 
